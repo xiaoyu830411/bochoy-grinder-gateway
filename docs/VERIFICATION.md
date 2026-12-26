@@ -167,6 +167,16 @@ The workflow `.github/workflows/build-release.yml` is manually triggered on a se
 
 The workflow deliberately does not start `serve`: hosted runners need not have a usable Bluetooth adapter, and adapter initialization is not a valid non-BLE smoke check. Actions run identity, commit identity, and artifact results must be checked before release. This document does not claim native Windows/Linux results before a corresponding successful run exists.
 
+### Initial native run and Windows launcher correction
+
+Run [51912717091](https://github.com/xiaoyu830411/bochoy-grinder-gateway/actions/runs/51912717091) exercised commit `ea8f2f4c7b0f7fdab4b54e88f65c1fe3adfc9669` through `workflow_dispatch`:
+
+- the Linux job completed formatting, strict Clippy, complete tests, optimized build, all non-BLE smoke checks, packaging, and upload successfully;
+- the Windows job passed formatting and strict Clippy, but the complete-test step failed in `generic_http_client_completes_against_rust_http_and_fake_transport` before any contract assertion ran. Node.js 22 exited with `EISDIR: illegal operation on a directory, lstat 'D:'` after Rust `canonicalize()` supplied a Windows extended-length script path;
+- Windows build, smoke checks, packaging, and upload were skipped. No Windows artifact from this run is eligible for release.
+
+That existing Windows conformance test supplied the target-platform Red result. The minimal correction passes the absolute manifest-derived script path with its `..` component to Node without first using Rust `canonicalize()`, allowing Node to normalize it without the extended-length prefix. The focused test then passed **1/1** on macOS. This local Green result does not establish Windows behavior. The failed run's Linux artifact belongs to a superseded source commit and is not eligible for the final release. Both native jobs must pass on the corrected commit, whose final Actions run is linked from the GitHub Release.
+
 ## Maintainer-reported Android hardware acceptance
 
 On 2026-12-26, the maintainer reported using the Android app on a physical Android device with a real Bochoy CRYSTAL. The following manual checks passed:

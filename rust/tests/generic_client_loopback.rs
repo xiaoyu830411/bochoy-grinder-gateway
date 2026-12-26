@@ -195,10 +195,8 @@ async fn generic_http_client_completes_against_rust_http_and_fake_transport() {
     .await
     .unwrap();
 
-    let script = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../contract/conformance/live_client.js")
-        .canonicalize()
-        .unwrap();
+    let script =
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../contract/conformance/live_client.js");
     let mut command = Command::new("node");
     command
         .arg(script)
