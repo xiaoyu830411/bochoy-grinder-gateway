@@ -1,0 +1,132 @@
+name: Build native release artifacts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      CARGO_TERM_COLOR: never
+    steps:
+      - name: Check out the selected commit
+        uses: actions/checkout@v4
+      - name: Set up Node.js for the complete test suite
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Python for schema validation tests
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python test dependencies
+        shell: pwsh
+        run: python -m pip install --disable-pip-version-check PyYAML jsonschema
+      - name: Select stable Rust and required components
+        shell: pwsh
+        run: |
+          rustup default stable
+          rustup component add clippy rustfmt
+      - name: Check formatting, lint, and test
+        working-directory: rust
+        shell: pwsh
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+      - name: Build the native release executable
+        working-directory: rust
+        shell: pwsh
+        run: cargo build --locked --release --target x86_64-pc-windows-msvc
+      - name: Smoke-test version, help, and configuration without Bluetooth
+        working-directory: rust
+        shell: pwsh
+        run: |
+          $binary = "target/x86_64-pc-windows-msvc/release/bochoy-gateway.exe"
+          $version = & $binary --version
+          if ($LASTEXITCODE -ne 0 -or $version.Trim() -ne "bochoy-gateway 1.0.0") {
+            throw "Unexpected version output: $version"
+          }
+          & $binary --help | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "--help failed" }
+          $config = Join-Path $env:RUNNER_TEMP "bochoy-release-smoke-$([guid]::NewGuid()).json"
+          & $binary --config $config config init | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "config init failed" }
+          Remove-Item -LiteralPath $config -Force
+      - name: Package the Windows archive
+        shell: pwsh
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP "bochoy-gateway-1.0.0-x86_64-pc-windows-msvc"
+          New-Item -ItemType Directory -Path $stage -Force | Out-Null
+          Copy-Item "rust/target/x86_64-pc-windows-msvc/release/bochoy-gateway.exe" "$stage/bochoy-gateway.exe"
+          Copy-Item "LICENSE", "README.md", "README.zh-CN.md" -Destination $stage
+          Compress-Archive -Path "$stage/*" -DestinationPath "bochoy-gateway-1.0.0-x86_64-pc-windows-msvc.zip" -Force
+      - name: Upload the Windows archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: bochoy-gateway-1.0.0-x86_64-pc-windows-msvc.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  linux:
+    runs-on: ubuntu-latest
+    env:
+      CARGO_TERM_COLOR: never
+    steps:
+      - name: Check out the selected commit
+        uses: actions/checkout@v4
+      - name: Install native D-Bus and compiler prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libdbus-1-dev
+      - name: Set up Node.js for the complete test suite
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Python for schema validation tests
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python test dependencies
+        run: python -m pip install --disable-pip-version-check PyYAML jsonschema
+      - name: Select stable Rust and required components
+        run: |
+          rustup default stable
+          rustup component add clippy rustfmt
+      - name: Check formatting, lint, and test
+        working-directory: rust
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+      - name: Build the native release executable
+        working-directory: rust
+        run: cargo build --locked --release --target x86_64-unknown-linux-gnu
+      - name: Smoke-test version, help, and configuration without Bluetooth
+        working-directory: rust
+        run: |
+          binary="target/x86_64-unknown-linux-gnu/release/bochoy-gateway"
+          version="$($binary --version)"
+          test "$version" = "bochoy-gateway 1.0.0"
+          "$binary" --help >/dev/null
+          config="${RUNNER_TEMP}/bochoy-release-smoke-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json"
+          "$binary" --config "$config" config init >/dev/null
+          rm -f "$config"
+      - name: Package the Linux archive
+        run: |
+          stage="${RUNNER_TEMP}/bochoy-gateway-1.0.0-x86_64-unknown-linux-gnu"
+          mkdir -p "$stage"
+          cp "rust/target/x86_64-unknown-linux-gnu/release/bochoy-gateway" "$stage/"
+          cp LICENSE README.md README.zh-CN.md "$stage/"
+          tar -czf bochoy-gateway-1.0.0-x86_64-unknown-linux-gnu.tar.gz -C "$stage" .
+      - name: Upload the Linux archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: bochoy-gateway-1.0.0-x86_64-unknown-linux-gnu.tar.gz
+          if-no-files-found: error
+          retention-days: 7

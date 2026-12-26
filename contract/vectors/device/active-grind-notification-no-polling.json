@@ -1,0 +1,13 @@
+{
+  "id": "active-grind-notification-no-polling",
+  "contractVersion": 1,
+  "given": {
+    "operation": "smartStart", "writeResult": "success",
+    "notifications": [1, 1, 1, 0], "notificationIntervalsSeconds": [1, 5, 5]
+  },
+  "expected": {
+    "activeSysReads": 0, "pollingTimers": 0, "stateDuringNotifications": "grinding",
+    "state": "succeeded", "releaseAfter": "KNOWN_IDLE",
+    "releaseAfterBoot3Ack": false, "releaseAfterFirstSys1": false
+  }
+}

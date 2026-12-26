@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bochoy.local/contracts/v1/operation.json",
+  "type": "object",
+  "required": ["contractVersion", "operationId", "kind", "state", "phase", "clientId", "clientRequestId", "createdAt", "updatedAt", "startedAt", "completedAt", "parameters", "parametersRevision", "result", "error"],
+  "additionalProperties": false,
+  "properties": {
+    "contractVersion": { "const": 1 },
+    "operationId": { "type": "string", "minLength": 1 },
+    "kind": { "type": "string", "enum": ["discover", "bind", "loadParameters", "smartStart", "stop", "recheck"] },
+    "state": { "type": "string", "enum": ["queued", "running", "succeeded", "failed", "superseded", "cancelled"] },
+    "phase": { "type": "string", "enum": ["validating", "queued", "scanning", "connecting", "preflight", "writing", "adjusting", "verifying", "recovering", "starting", "grinding", "stopping", "releasing", "completed"] },
+    "clientId": { "type": "string", "minLength": 1 },
+    "clientRequestId": { "type": "string", "minLength": 1 },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "startedAt": { "type": ["string", "null"], "format": "date-time" },
+    "completedAt": { "type": ["string", "null"], "format": "date-time" },
+    "parameters": { "anyOf": [{ "$ref": "parameters.json" }, { "type": "null" }] },
+    "parametersRevision": { "type": ["string", "null"], "minLength": 1 },
+    "result": { "type": ["object", "null"], "additionalProperties": true },
+    "error": { "anyOf": [{ "$ref": "error.json" }, { "type": "null" }] }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pending-superseded",
+  "contractVersion": 1,
+  "request": {
+    "method": "POST",
+    "path": "/v1/operations",
+    "body": {
+      "clientId": "decaid-a",
+      "clientRequestId": "load-new",
+      "kind": "loadParameters",
+      "parameters": { "targetGrindSetting": 832, "motorSetting": 1200, "feedSetting": 100 }
+    },
+    "existingPending": {
+      "clientId": "decaid-a",
+      "clientRequestId": "load-old",
+      "kind": "loadParameters",
+      "parameters": { "targetGrindSetting": 831, "motorSetting": 1200, "feedSetting": 100 }
+    }
+  },
+  "expected": { "status": 202, "oldState": "superseded", "oldBleWrites": 0, "newState": "queued" }
+}

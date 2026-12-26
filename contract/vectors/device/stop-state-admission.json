@@ -1,0 +1,24 @@
+{
+  "id": "stop-state-admission",
+  "contractVersion": 1,
+  "given": {
+    "cases": [
+      { "name": "active", "freshRead": 1 },
+      { "name": "alreadyIdle", "freshRead": 0 },
+      { "name": "unknownRaw", "freshRead": 2 },
+      { "name": "malformed", "bytes": [0] },
+      { "name": "readFailure", "error": "transport" },
+      { "name": "cachedActiveWithoutFreshRead", "cached": 1 }
+    ]
+  },
+  "expected": {
+    "cases": [
+      { "name": "active", "writes": ["BOOT4"] },
+      { "name": "alreadyIdle", "writes": [], "outcome": "alreadyIdle" },
+      { "name": "unknownRaw", "writes": [], "code": "not_written" },
+      { "name": "malformed", "writes": [], "code": "not_written" },
+      { "name": "readFailure", "writes": [], "code": "not_written" },
+      { "name": "cachedActiveWithoutFreshRead", "writes": [], "code": "not_written" }
+    ]
+  }
+}

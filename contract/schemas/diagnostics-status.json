@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bochoy.local/contracts/v1/diagnostics-status.json",
+  "type": "object",
+  "required": [
+    "contractVersion",
+    "enabled",
+    "enabledAt",
+    "recordingUntil",
+    "storageState",
+    "eventCount",
+    "retainedBytes",
+    "oldestEventAt",
+    "newestEventAt",
+    "storageError"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contractVersion": { "const": 1 },
+    "enabled": { "type": "boolean" },
+    "enabledAt": {
+      "anyOf": [
+        { "type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?Z$" },
+        { "type": "null" }
+      ]
+    },
+    "recordingUntil": {
+      "anyOf": [
+        { "type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?Z$" },
+        { "type": "null" }
+      ]
+    },
+    "storageState": { "type": "string", "enum": ["ok", "degraded"] },
+    "eventCount": { "type": "integer", "minimum": 0 },
+    "retainedBytes": { "type": "integer", "minimum": 0 },
+    "oldestEventAt": {
+      "anyOf": [
+        { "type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?Z$" },
+        { "type": "null" }
+      ]
+    },
+    "newestEventAt": {
+      "anyOf": [
+        { "type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?Z$" },
+        { "type": "null" }
+      ]
+    },
+    "storageError": { "type": ["string", "null"], "maxLength": 2048 }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "enabled": { "const": true } },
+        "required": ["enabled"]
+      },
+      "then": {
+        "properties": {
+          "enabledAt": { "type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?Z$" },
+          "recordingUntil": { "type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?Z$" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "eventCount": { "const": 0 } },
+        "required": ["eventCount"]
+      },
+      "then": {
+        "properties": {
+          "oldestEventAt": { "type": "null" },
+          "newestEventAt": { "type": "null" }
+        }
+      }
+    }
+  ]
+}

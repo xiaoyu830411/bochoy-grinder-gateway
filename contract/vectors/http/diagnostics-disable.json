@@ -1,0 +1,30 @@
+{
+  "id": "diagnostics-disable",
+  "contractVersion": 1,
+  "given": {
+    "enabled": true,
+    "events": ["existing-event"]
+  },
+  "request": {
+    "method": "PUT",
+    "path": "/v1/diagnostics",
+    "body": { "enabled": false }
+  },
+  "expected": {
+    "httpStatus": 200,
+    "bleInteractions": 0,
+    "operationsCreated": 0,
+    "response": {
+      "contractVersion": 1,
+      "enabled": false,
+      "enabledAt": null,
+      "recordingUntil": null,
+      "storageState": "ok",
+      "eventCount": 1,
+      "retainedBytes": 128,
+      "oldestEventAt": "2026-12-25T00:01:00Z",
+      "newestEventAt": "2026-12-25T00:01:00Z",
+      "storageError": null
+    }
+  }
+}

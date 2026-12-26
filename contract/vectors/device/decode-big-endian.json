@@ -1,0 +1,6 @@
+{
+  "id": "decode-big-endian",
+  "contractVersion": 1,
+  "given": { "bytes": [3, 62] },
+  "expected": { "value": 830, "encoded": [3, 62] }
+}

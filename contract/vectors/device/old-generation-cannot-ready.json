@@ -1,0 +1,12 @@
+{
+  "id": "old-generation-cannot-ready",
+  "contractVersion": 1,
+  "given": {
+    "operation": "loadParameters", "readGeneration": 4,
+    "generationBeforeReadReturns": 5, "lateMatchingRead": true
+  },
+  "expected": {
+    "ready": false, "publishFromOldGeneration": false,
+    "newGenerationObservationChanged": false, "code": "result_unconfirmed"
+  }
+}

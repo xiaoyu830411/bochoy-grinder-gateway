@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bochoy.local/contracts/v1/diagnostic-event.json",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "sequence",
+    "timestamp",
+    "level",
+    "category",
+    "event",
+    "operationId",
+    "connectionGeneration",
+    "adapterId",
+    "platformDeviceId",
+    "elapsedMillis",
+    "details"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "sequence": { "type": "integer", "minimum": 1 },
+    "timestamp": { "type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?Z$" },
+    "level": { "type": "string", "enum": ["debug", "info", "warn", "error"] },
+    "category": {
+      "type": "string",
+      "enum": [
+        "adapter",
+        "candidate",
+        "connection",
+        "diagnostics",
+        "gatt",
+        "notification",
+        "operation",
+        "permission",
+        "persistence",
+        "release",
+        "scan"
+      ]
+    },
+    "event": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "operationId": { "type": ["string", "null"], "maxLength": 512 },
+    "connectionGeneration": {
+      "anyOf": [
+        { "type": "integer", "minimum": 0 },
+        { "type": "null" }
+      ]
+    },
+    "adapterId": { "type": ["string", "null"], "maxLength": 512 },
+    "platformDeviceId": { "type": ["string", "null"], "maxLength": 512 },
+    "elapsedMillis": {
+      "anyOf": [
+        { "type": "integer", "minimum": 0 },
+        { "type": "null" }
+      ]
+    },
+    "details": { "$ref": "#/$defs/safeJsonObject" }
+  },
+  "$defs": {
+    "safeJsonObject": {
+      "type": "object",
+      "maxProperties": 128,
+      "propertyNames": {
+        "not": { "pattern": "(?i)(token|authorization|credential|secret)" }
+      },
+      "additionalProperties": { "$ref": "#/$defs/safeJsonValue" }
+    },
+    "safeJsonValue": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "boolean" },
+        { "type": "number" },
+        { "type": "string", "maxLength": 16384 },
+        {
+          "type": "array",
+          "maxItems": 256,
+          "items": { "$ref": "#/$defs/safeJsonValue" }
+        },
+        { "$ref": "#/$defs/safeJsonObject" }
+      ]
+    }
+  }
+}

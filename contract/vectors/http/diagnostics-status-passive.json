@@ -1,0 +1,25 @@
+{
+  "id": "diagnostics-status-passive",
+  "contractVersion": 1,
+  "request": {
+    "method": "GET",
+    "path": "/v1/diagnostics"
+  },
+  "expected": {
+    "httpStatus": 200,
+    "bleInteractions": 0,
+    "operationsCreated": 0,
+    "response": {
+      "contractVersion": 1,
+      "enabled": true,
+      "enabledAt": "2026-12-25T00:00:00Z",
+      "recordingUntil": "2026-12-26T00:00:00Z",
+      "storageState": "ok",
+      "eventCount": 2,
+      "retainedBytes": 512,
+      "oldestEventAt": "2026-12-25T00:01:00Z",
+      "newestEventAt": "2026-12-25T00:02:00Z",
+      "storageError": null
+    }
+  }
+}

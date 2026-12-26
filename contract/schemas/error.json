@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bochoy.local/contracts/v1/error.json",
+  "type": "object",
+  "required": ["code", "message", "retryable"],
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "type": "string",
+      "enum": [
+        "invalid_request", "unauthorized", "not_found", "request_id_conflict",
+        "operation_conflict", "not_bound", "parameters_not_ready", "stale_parameters",
+        "device_busy", "bluetooth_unavailable", "device_unreachable", "not_written",
+        "write_unknown", "push_not_in_place", "push_unconfirmed", "start_unconfirmed",
+        "stop_unconfirmed", "result_unconfirmed", "cancelled_by_stop",
+        "not_executed_requires_retry", "release_unconfirmed", "persistence_unavailable",
+        "internal_error"
+      ]
+    },
+    "message": { "type": "string", "minLength": 1 },
+    "retryable": { "type": "boolean" },
+    "operationId": { "type": "string", "minLength": 1 }
+  }
+}

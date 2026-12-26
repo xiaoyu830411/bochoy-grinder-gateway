@@ -1,0 +1,17 @@
+{
+  "id": "mismatch-eleven-round-budget",
+  "contractVersion": 1,
+  "given": {
+    "operation": "loadParameters",
+    "target": { "targetGrindSetting": 830, "motorSetting": 1200, "feedSetting": 100 },
+    "preflight": { "sys": 0, "servo": 700, "motor": 1200, "feed": 100 },
+    "finalRead": { "sys": 0, "servo": 700, "motor": 1200, "feed": 100 },
+    "repeatFinalMismatch": true
+  },
+  "expected": {
+    "writes": ["TF_ANGLE", "BOOT5", "MT_RPM", "XD_RPM"],
+    "verificationAttempts": 11, "delayMilliseconds": 300,
+    "maximumMismatchWindowMilliseconds": 3000, "code": "push_not_in_place",
+    "additionalWritesAfterBudget": 0
+  }
+}

@@ -1,0 +1,37 @@
+# Generated build and test state
+**/.dart_tool/
+**/.gradle/
+**/.kotlin/
+**/build/
+**/target/
+**/__pycache__/
+*.py[cod]
+.gradle-user-home/
+.cargo-home/
+/.isolation/
+
+# Local process state and credentials
+*.log
+.env
+.env.*
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.config/
+
+# Local IDE and OS state
+.idea/
+.vscode/
+.DS_Store
+
+# Local outputs and signing material
+dist/
+*.apk
+*.aab
+*.apk.sha256
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+local.properties

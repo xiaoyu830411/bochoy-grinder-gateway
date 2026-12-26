@@ -1,0 +1,6 @@
+{
+  "id": "status-passive",
+  "contractVersion": 1,
+  "request": { "method": "GET", "path": "/v1/status", "repeat": 20 },
+  "expected": { "status": 200, "bleInteractions": 0, "scanCount": 0, "connectionCount": 0 }
+}

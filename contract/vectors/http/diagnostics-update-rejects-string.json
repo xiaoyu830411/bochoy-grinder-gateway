@@ -1,0 +1,15 @@
+{
+  "id": "diagnostics-update-rejects-string",
+  "contractVersion": 1,
+  "request": {
+    "method": "PUT",
+    "path": "/v1/diagnostics",
+    "body": { "enabled": "true" }
+  },
+  "expected": {
+    "httpStatus": 400,
+    "errorCode": "invalid_request",
+    "bleInteractions": 0,
+    "operationsCreated": 0
+  }
+}

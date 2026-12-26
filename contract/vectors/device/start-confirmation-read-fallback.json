@@ -1,0 +1,22 @@
+{
+  "id": "start-confirmation-read-fallback",
+  "contractVersion": 1,
+  "given": {
+    "operation": "smartStart",
+    "readyRevision": "revision-1",
+    "freshPrecheck": { "sys": 0, "servo": 830, "motor": 1200, "feed": 100 },
+    "writeResults": { "BOOT3": "success" },
+    "notificationsBeforeConfirmation": [],
+    "notificationGapSeconds": 5,
+    "confirmationReads": [1],
+    "notificationsAfterConfirmation": [0]
+  },
+  "expected": {
+    "writes": ["BOOT3"],
+    "boot3Retries": 0,
+    "activeSysReadsBeforeConfirmation": 1,
+    "activeSysReadsAfterConfirmation": 0,
+    "state": "succeeded",
+    "releaseAfter": "KNOWN_IDLE"
+  }
+}

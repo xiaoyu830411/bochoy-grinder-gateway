@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bochoy.local/contracts/v1/status.json",
+  "type": "object",
+  "required": ["contractVersion", "service", "binding", "physicalConnection", "activeOperations", "ready", "observation", "lastError"],
+  "additionalProperties": false,
+  "properties": {
+    "contractVersion": { "const": 1 },
+    "service": {
+      "type": "object",
+      "required": ["state", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "state": { "type": "string", "enum": ["running", "degraded"] },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "required": ["state", "displayName", "platformDeviceId"],
+      "additionalProperties": false,
+      "properties": {
+        "state": { "type": "string", "enum": ["bound", "unbound"] },
+        "displayName": { "type": ["string", "null"] },
+        "platformDeviceId": { "type": ["string", "null"] }
+      }
+    },
+    "physicalConnection": {
+      "type": "object",
+      "required": ["state", "generation"],
+      "additionalProperties": false,
+      "properties": {
+        "state": { "type": "string", "enum": ["disconnected", "connecting", "connected", "disconnecting", "releaseUnconfirmed"] },
+        "generation": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "activeOperations": { "type": "array", "items": { "$ref": "operation.json" } },
+    "ready": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["parametersRevision", "parameters", "verifiedAt"],
+          "additionalProperties": false,
+          "properties": {
+            "parametersRevision": { "type": "string", "minLength": 1 },
+            "parameters": { "$ref": "parameters.json" },
+            "verifiedAt": { "type": "string", "format": "date-time" }
+          }
+        }
+      ]
+    },
+    "observation": {
+      "type": "object",
+      "required": ["basis", "observedAt", "connectionGeneration", "deviceState", "activityOrigin", "currentGrindSetting", "motorSetting", "feedSetting"],
+      "additionalProperties": false,
+      "properties": {
+        "basis": { "type": "string", "enum": ["liveNotification", "activeRead", "lastKnown", "none"] },
+        "observedAt": { "type": ["string", "null"], "format": "date-time" },
+        "connectionGeneration": { "type": ["integer", "null"], "minimum": 0 },
+        "deviceState": { "type": "string", "enum": ["idle", "active", "unknown"] },
+        "activityOrigin": { "type": "string", "enum": ["none", "parameterAdjustment", "smartStart", "unknownOrigin"] },
+        "currentGrindSetting": { "type": ["integer", "null"], "minimum": 0, "maximum": 1500 },
+        "motorSetting": { "type": ["integer", "null"], "minimum": 0, "maximum": 1500 },
+        "feedSetting": { "type": ["integer", "null"], "minimum": 0, "maximum": 150 }
+      }
+    },
+    "lastError": { "anyOf": [{ "$ref": "error.json" }, { "type": "null" }] }
+  }
+}

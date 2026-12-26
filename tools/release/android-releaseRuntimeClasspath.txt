@@ -1,0 +1,320 @@
+
+------------------------------------------------------------
+Project ':app'
+------------------------------------------------------------
+
+releaseRuntimeClasspath - Runtime classpath of '/release'.
++--- org.jetbrains.kotlin:kotlin-stdlib:2.0.21
+|    +--- org.jetbrains:annotations:13.0 -> 23.0.0
+|    +--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0 -> 1.8.22 (c)
+|    +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.0 -> 1.8.22 (c)
+|    \--- org.jetbrains.kotlin:kotlin-stdlib-common:2.0.21 (c)
++--- project :core:ble
+|    +--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0
+|    |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0
+|    |    |    \--- org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0
+|    |    |         +--- org.jetbrains:annotations:23.0.0
+|    |    |         \--- org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.9.0
+|    |    |              +--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0 (c)
+|    |    |              +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0 (c)
+|    |    |              +--- org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0 (c)
+|    |    |              \--- org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.9.0 (c)
+|    |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.9.0 (*)
+|    |    \--- org.jetbrains.kotlin:kotlin-stdlib:2.0.0 -> 2.0.21 (*)
+|    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3
+|    |    \--- org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.7.3
+|    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.7.3
+|    |         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 (c)
+|    |         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.7.3 (c)
+|    |         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3 (c)
+|    |         |    \--- org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3 (c)
+|    |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.0.20 -> 2.0.21 (*)
+|    |         \--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3
+|    |              \--- org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3
+|    |                   +--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.7.3 (*)
+|    |                   \--- org.jetbrains.kotlin:kotlin-stdlib:2.0.20 -> 2.0.21 (*)
+|    +--- org.jetbrains.kotlin:kotlin-stdlib:2.0.21 (*)
+|    \--- androidx.core:core-ktx:1.15.0
+|         +--- androidx.annotation:annotation:1.8.1
+|         |    \--- androidx.annotation:annotation-jvm:1.8.1
+|         |         \--- org.jetbrains.kotlin:kotlin-stdlib:1.7.10 -> 2.0.21 (*)
+|         +--- androidx.core:core:1.15.0
+|         |    +--- androidx.annotation:annotation:1.8.1 (*)
+|         |    +--- androidx.annotation:annotation-experimental:1.4.1
+|         |    |    \--- org.jetbrains.kotlin:kotlin-stdlib:1.7.10 -> 2.0.21 (*)
+|         |    +--- androidx.collection:collection:1.4.2
+|         |    |    \--- androidx.collection:collection-jvm:1.4.2
+|         |    |         +--- androidx.annotation:annotation:1.8.1 (*)
+|         |    |         \--- org.jetbrains.kotlin:kotlin-stdlib:1.8.22 -> 2.0.21 (*)
+|         |    +--- androidx.concurrent:concurrent-futures:1.0.0 -> 1.1.0
+|         |    |    +--- androidx.annotation:annotation:1.1.0 -> 1.8.1 (*)
+|         |    |    \--- com.google.guava:listenablefuture:1.0
+|         |    +--- androidx.interpolator:interpolator:1.0.0
+|         |    |    \--- androidx.annotation:annotation:1.0.0 -> 1.8.1 (*)
+|         |    +--- androidx.lifecycle:lifecycle-runtime:2.6.2 -> 2.8.7
+|         |    |    \--- androidx.lifecycle:lifecycle-runtime-android:2.8.7
+|         |    |         +--- androidx.annotation:annotation:1.8.0 -> 1.8.1 (*)
+|         |    |         +--- androidx.arch.core:core-common:2.2.0
+|         |    |         |    \--- androidx.annotation:annotation:1.1.0 -> 1.8.1 (*)
+|         |    |         +--- androidx.arch.core:core-runtime:2.2.0
+|         |    |         |    +--- androidx.annotation:annotation:1.1.0 -> 1.8.1 (*)
+|         |    |         |    \--- androidx.arch.core:core-common:2.2.0 (*)
+|         |    |         +--- androidx.lifecycle:lifecycle-common:2.8.7
+|         |    |         |    \--- androidx.lifecycle:lifecycle-common-jvm:2.8.7
+|         |    |         |         +--- androidx.annotation:annotation:1.8.1 (*)
+|         |    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:1.8.22 -> 2.0.21 (*)
+|         |    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3 -> 1.9.0 (*)
+|         |    |         |         +--- androidx.lifecycle:lifecycle-runtime:2.8.7 (c)
+|         |    |         |         +--- androidx.lifecycle:lifecycle-runtime-ktx:2.8.7 (c)
+|         |    |         |         \--- androidx.lifecycle:lifecycle-service:2.8.7 (c)
+|         |    |         +--- androidx.profileinstaller:profileinstaller:1.3.1
+|         |    |         |    +--- androidx.annotation:annotation:1.2.0 -> 1.8.1 (*)
+|         |    |         |    +--- androidx.concurrent:concurrent-futures:1.1.0 (*)
+|         |    |         |    +--- androidx.startup:startup-runtime:1.1.1
+|         |    |         |    |    +--- androidx.annotation:annotation:1.1.0 -> 1.8.1 (*)
+|         |    |         |    |    \--- androidx.tracing:tracing:1.0.0 -> 1.2.0
+|         |    |         |    |         \--- androidx.annotation:annotation:1.2.0 -> 1.8.1 (*)
+|         |    |         |    \--- com.google.guava:listenablefuture:1.0
+|         |    |         +--- org.jetbrains.kotlin:kotlin-stdlib:1.8.22 -> 2.0.21 (*)
+|         |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3 -> 1.9.0 (*)
+|         |    |         +--- androidx.lifecycle:lifecycle-common:2.8.7 (c)
+|         |    |         +--- androidx.lifecycle:lifecycle-runtime-ktx:2.8.7 (c)
+|         |    |         \--- androidx.lifecycle:lifecycle-service:2.8.7 (c)
+|         |    +--- androidx.tracing:tracing:1.2.0 (*)
+|         |    +--- androidx.versionedparcelable:versionedparcelable:1.1.1
+|         |    |    +--- androidx.annotation:annotation:1.1.0 -> 1.8.1 (*)
+|         |    |    \--- androidx.collection:collection:1.0.0 -> 1.4.2 (*)
+|         |    +--- org.jetbrains.kotlin:kotlin-stdlib:1.8.22 -> 2.0.21 (*)
+|         |    \--- androidx.core:core-ktx:1.15.0 (c)
+|         +--- org.jetbrains.kotlin:kotlin-stdlib:1.8.22 -> 2.0.21 (*)
+|         \--- androidx.core:core:1.15.0 (c)
++--- project :core:gateway
+|    +--- project :core:ble (*)
+|    +--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0 (*)
+|    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3 (*)
+|    +--- org.jetbrains.kotlin:kotlin-stdlib:2.0.21 (*)
+|    +--- io.ktor:ktor-server-core:2.3.12
+|    |    \--- io.ktor:ktor-server-core-jvm:2.3.12
+|    |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22
+|    |         |    \--- org.jetbrains.kotlin:kotlin-stdlib:1.8.22 -> 2.0.21 (*)
+|    |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22
+|    |         |    +--- org.jetbrains.kotlin:kotlin-stdlib:1.8.22 -> 2.0.21 (*)
+|    |         |    \--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22 (*)
+|    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.7.1 -> 1.9.0
+|    |         |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0 (*)
+|    |         |    \--- org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.9.0 (*)
+|    |         +--- org.slf4j:slf4j-api:1.7.36
+|    |         +--- com.typesafe:config:1.4.3
+|    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1 -> 1.9.0 (*)
+|    |         +--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22 -> 2.0.21
+|    |         |    \--- org.jetbrains.kotlin:kotlin-stdlib:2.0.21 (*)
+|    |         +--- io.ktor:ktor-utils:2.3.12
+|    |         |    \--- io.ktor:ktor-utils-jvm:2.3.12
+|    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22 (*)
+|    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22 (*)
+|    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.7.1 -> 1.9.0 (*)
+|    |         |         +--- org.slf4j:slf4j-api:1.7.36
+|    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1 -> 1.9.0 (*)
+|    |         |         +--- io.ktor:ktor-io:2.3.12
+|    |         |         |    \--- io.ktor:ktor-io-jvm:2.3.12
+|    |         |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22 (*)
+|    |         |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22 (*)
+|    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.7.1 -> 1.9.0 (*)
+|    |         |         |         +--- org.slf4j:slf4j-api:1.7.36
+|    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1 -> 1.9.0 (*)
+|    |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22 -> 2.0.21 (*)
+|    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22 -> 2.0.21 (*)
+|    |         +--- io.ktor:ktor-http:2.3.12
+|    |         |    \--- io.ktor:ktor-http-jvm:2.3.12
+|    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22 (*)
+|    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22 (*)
+|    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.7.1 -> 1.9.0 (*)
+|    |         |         +--- org.slf4j:slf4j-api:1.7.36
+|    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1 -> 1.9.0 (*)
+|    |         |         +--- io.ktor:ktor-utils:2.3.12 (*)
+|    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22 -> 2.0.21 (*)
+|    |         +--- io.ktor:ktor-serialization:2.3.12
+|    |         |    \--- io.ktor:ktor-serialization-jvm:2.3.12
+|    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22 (*)
+|    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22 (*)
+|    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.7.1 -> 1.9.0 (*)
+|    |         |         +--- org.slf4j:slf4j-api:1.7.36
+|    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1 -> 1.9.0 (*)
+|    |         |         +--- io.ktor:ktor-http:2.3.12 (*)
+|    |         |         +--- io.ktor:ktor-websockets:2.3.12
+|    |         |         |    \--- io.ktor:ktor-websockets-jvm:2.3.12
+|    |         |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22 (*)
+|    |         |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22 (*)
+|    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.7.1 -> 1.9.0 (*)
+|    |         |         |         +--- org.slf4j:slf4j-api:1.7.36
+|    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1 -> 1.9.0 (*)
+|    |         |         |         +--- io.ktor:ktor-http:2.3.12 (*)
+|    |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22 -> 2.0.21 (*)
+|    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22 -> 2.0.21 (*)
+|    |         +--- io.ktor:ktor-events:2.3.12
+|    |         |    \--- io.ktor:ktor-events-jvm:2.3.12
+|    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22 (*)
+|    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22 (*)
+|    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.7.1 -> 1.9.0 (*)
+|    |         |         +--- org.slf4j:slf4j-api:1.7.36
+|    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1 -> 1.9.0 (*)
+|    |         |         +--- io.ktor:ktor-http:2.3.12 (*)
+|    |         |         +--- io.ktor:ktor-utils:2.3.12 (*)
+|    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22 -> 2.0.21 (*)
+|    |         +--- org.jetbrains.kotlin:kotlin-reflect:1.8.22
+|    |         |    \--- org.jetbrains.kotlin:kotlin-stdlib:1.8.22 -> 2.0.21 (*)
+|    |         \--- org.fusesource.jansi:jansi:2.4.1
+|    +--- io.ktor:ktor-server-cio:2.3.12
+|    |    \--- io.ktor:ktor-server-cio-jvm:2.3.12
+|    |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22 (*)
+|    |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22 (*)
+|    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.7.1 -> 1.9.0 (*)
+|    |         +--- org.slf4j:slf4j-api:1.7.36
+|    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1 -> 1.9.0 (*)
+|    |         +--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22 -> 2.0.21 (*)
+|    |         +--- io.ktor:ktor-server-host-common:2.3.12
+|    |         |    \--- io.ktor:ktor-server-host-common-jvm:2.3.12
+|    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22 (*)
+|    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22 (*)
+|    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.7.1 -> 1.9.0 (*)
+|    |         |         +--- org.slf4j:slf4j-api:1.7.36
+|    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1 -> 1.9.0 (*)
+|    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22 -> 2.0.21 (*)
+|    |         |         +--- io.ktor:ktor-server-core:2.3.12 (*)
+|    |         |         +--- io.ktor:ktor-http-cio:2.3.12
+|    |         |         |    \--- io.ktor:ktor-http-cio-jvm:2.3.12
+|    |         |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22 (*)
+|    |         |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22 (*)
+|    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.7.1 -> 1.9.0 (*)
+|    |         |         |         +--- org.slf4j:slf4j-api:1.7.36
+|    |         |         |         +--- io.ktor:ktor-network:2.3.12
+|    |         |         |         |    \--- io.ktor:ktor-network-jvm:2.3.12
+|    |         |         |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22 (*)
+|    |         |         |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22 (*)
+|    |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.7.1 -> 1.9.0 (*)
+|    |         |         |         |         +--- org.slf4j:slf4j-api:1.7.36
+|    |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1 -> 1.9.0 (*)
+|    |         |         |         |         +--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22 -> 2.0.21 (*)
+|    |         |         |         |         \--- io.ktor:ktor-utils:2.3.12 (*)
+|    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1 -> 1.9.0 (*)
+|    |         |         |         +--- io.ktor:ktor-http:2.3.12 (*)
+|    |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22 -> 2.0.21 (*)
+|    |         |         \--- io.ktor:ktor-websockets:2.3.12 (*)
+|    |         +--- io.ktor:ktor-http-cio:2.3.12 (*)
+|    |         +--- io.ktor:ktor-websockets:2.3.12 (*)
+|    |         \--- io.ktor:ktor-network:2.3.12 (*)
+|    +--- io.ktor:ktor-server-status-pages:2.3.12
+|    |    \--- io.ktor:ktor-server-status-pages-jvm:2.3.12
+|    |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22 (*)
+|    |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22 (*)
+|    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.7.1 -> 1.9.0 (*)
+|    |         +--- org.slf4j:slf4j-api:1.7.36
+|    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1 -> 1.9.0 (*)
+|    |         +--- io.ktor:ktor-server-core:2.3.12 (*)
+|    |         \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22 -> 2.0.21 (*)
+|    +--- io.ktor:ktor-server-content-negotiation:2.3.12
+|    |    \--- io.ktor:ktor-server-content-negotiation-jvm:2.3.12
+|    |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22 (*)
+|    |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22 (*)
+|    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.7.1 -> 1.9.0 (*)
+|    |         +--- org.slf4j:slf4j-api:1.7.36
+|    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1 -> 1.9.0 (*)
+|    |         +--- io.ktor:ktor-server-core:2.3.12 (*)
+|    |         \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22 -> 2.0.21 (*)
+|    \--- io.ktor:ktor-serialization-kotlinx-json:2.3.12
+|         \--- io.ktor:ktor-serialization-kotlinx-json-jvm:2.3.12
+|              +--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22 (*)
+|              +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22 (*)
+|              +--- org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.7.1 -> 1.9.0 (*)
+|              +--- org.slf4j:slf4j-api:1.7.36
+|              +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1 -> 1.9.0 (*)
+|              +--- io.ktor:ktor-http:2.3.12 (*)
+|              +--- io.ktor:ktor-serialization-kotlinx:2.3.12
+|              |    \--- io.ktor:ktor-serialization-kotlinx-jvm:2.3.12
+|              |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22 (*)
+|              |         +--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22 (*)
+|              |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-jdk8:1.7.1 -> 1.9.0 (*)
+|              |         +--- org.slf4j:slf4j-api:1.7.36
+|              |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1 -> 1.9.0 (*)
+|              |         +--- io.ktor:ktor-http:2.3.12 (*)
+|              |         +--- io.ktor:ktor-serialization:2.3.12 (*)
+|              |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.5.1 -> 1.7.3 (*)
+|              |         \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22 -> 2.0.21 (*)
+|              +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.1 -> 1.7.3 (*)
+|              \--- org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22 -> 2.0.21 (*)
++--- androidx.core:core-ktx:1.15.0 (*)
++--- androidx.lifecycle:lifecycle-runtime-ktx:2.8.7
+|    \--- androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7
+|         +--- androidx.annotation:annotation:1.8.0 -> 1.8.1 (*)
+|         +--- androidx.lifecycle:lifecycle-runtime:2.8.7 (*)
+|         +--- org.jetbrains.kotlin:kotlin-stdlib:1.8.22 -> 2.0.21 (*)
+|         +--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3 -> 1.9.0 (*)
+|         +--- androidx.lifecycle:lifecycle-runtime:2.8.7 (c)
+|         +--- androidx.lifecycle:lifecycle-service:2.8.7 (c)
+|         \--- androidx.lifecycle:lifecycle-common:2.8.7 (c)
++--- androidx.lifecycle:lifecycle-service:2.8.7
+|    +--- androidx.lifecycle:lifecycle-runtime:2.8.7 (*)
+|    +--- org.jetbrains.kotlin:kotlin-stdlib:1.8.22 -> 2.0.21 (*)
+|    +--- androidx.lifecycle:lifecycle-runtime:2.8.7 (c)
+|    +--- androidx.lifecycle:lifecycle-runtime-ktx:2.8.7 (c)
+|    \--- androidx.lifecycle:lifecycle-common:2.8.7 (c)
++--- androidx.datastore:datastore-preferences:1.1.1
+|    \--- androidx.datastore:datastore-preferences-android:1.1.1
+|         +--- androidx.datastore:datastore:1.1.1
+|         |    \--- androidx.datastore:datastore-android:1.1.1
+|         |         +--- androidx.annotation:annotation:1.2.0 -> 1.8.1 (*)
+|         |         +--- androidx.datastore:datastore-core:1.1.1
+|         |         |    \--- androidx.datastore:datastore-core-android:1.1.1
+|         |         |         +--- androidx.annotation:annotation:1.7.0 -> 1.8.1 (*)
+|         |         |         +--- org.jetbrains.kotlin:kotlin-parcelize-runtime:1.9.22
+|         |         |         |    +--- org.jetbrains.kotlin:kotlin-stdlib:1.9.22 -> 2.0.21 (*)
+|         |         |         |    \--- org.jetbrains.kotlin:kotlin-android-extensions-runtime:1.9.22
+|         |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:1.9.22 -> 2.0.21 (*)
+|         |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:1.8.22 -> 2.0.21 (*)
+|         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3 -> 1.9.0 (*)
+|         |         |         +--- androidx.datastore:datastore:1.1.1 (c)
+|         |         |         +--- androidx.datastore:datastore-core-okio:1.1.1 (c)
+|         |         |         +--- androidx.datastore:datastore-preferences:1.1.1 (c)
+|         |         |         \--- androidx.datastore:datastore-preferences-core:1.1.1 (c)
+|         |         +--- androidx.datastore:datastore-core-okio:1.1.1
+|         |         |    \--- androidx.datastore:datastore-core-okio-jvm:1.1.1
+|         |         |         +--- androidx.datastore:datastore-core:1.1.1 (*)
+|         |         |         +--- com.squareup.okio:okio:3.4.0
+|         |         |         |    \--- com.squareup.okio:okio-jvm:3.4.0
+|         |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.0 -> 1.8.22 (*)
+|         |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:1.8.22 -> 2.0.21 (*)
+|         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3 -> 1.9.0 (*)
+|         |         |         +--- androidx.datastore:datastore:1.1.1 (c)
+|         |         |         +--- androidx.datastore:datastore-core:1.1.1 (c)
+|         |         |         +--- androidx.datastore:datastore-preferences:1.1.1 (c)
+|         |         |         \--- androidx.datastore:datastore-preferences-core:1.1.1 (c)
+|         |         +--- com.squareup.okio:okio:3.4.0 (*)
+|         |         +--- org.jetbrains.kotlin:kotlin-stdlib:1.8.22 -> 2.0.21 (*)
+|         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3 -> 1.9.0 (*)
+|         |         +--- androidx.datastore:datastore-core:1.1.1 (c)
+|         |         +--- androidx.datastore:datastore-core-okio:1.1.1 (c)
+|         |         +--- androidx.datastore:datastore-preferences:1.1.1 (c)
+|         |         \--- androidx.datastore:datastore-preferences-core:1.1.1 (c)
+|         +--- androidx.datastore:datastore-preferences-core:1.1.1
+|         |    \--- androidx.datastore:datastore-preferences-core-jvm:1.1.1
+|         |         +--- androidx.datastore:datastore-core:1.1.1 (*)
+|         |         +--- androidx.datastore:datastore-core-okio:1.1.1 (*)
+|         |         +--- com.squareup.okio:okio:3.4.0 (*)
+|         |         +--- org.jetbrains.kotlin:kotlin-stdlib:1.8.22 -> 2.0.21 (*)
+|         |         +--- androidx.datastore:datastore:1.1.1 (c)
+|         |         +--- androidx.datastore:datastore-core:1.1.1 (c)
+|         |         +--- androidx.datastore:datastore-core-okio:1.1.1 (c)
+|         |         \--- androidx.datastore:datastore-preferences:1.1.1 (c)
+|         +--- org.jetbrains.kotlin:kotlin-stdlib:1.8.22 -> 2.0.21 (*)
+|         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3 -> 1.9.0 (*)
+|         +--- androidx.datastore:datastore:1.1.1 (c)
+|         +--- androidx.datastore:datastore-preferences-core:1.1.1 (c)
+|         +--- androidx.datastore:datastore-core:1.1.1 (c)
+|         \--- androidx.datastore:datastore-core-okio:1.1.1 (c)
++--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0 (*)
+\--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3 (*)
+
+(c) - A dependency constraint, not a dependency. The dependency affected by the constraint occurs elsewhere in the tree.
+(*) - Indicates repeated occurrences of a transitive dependency subtree. Gradle expands transitive dependency subtrees only once per project; repeat occurrences only display the root of the subtree, followed by this annotation.
+
+A web-based, searchable dependency report is available by adding the --scan option.

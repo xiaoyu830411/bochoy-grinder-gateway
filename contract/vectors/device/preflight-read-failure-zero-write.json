@@ -1,0 +1,13 @@
+{
+  "id": "preflight-read-failure-zero-write",
+  "contractVersion": 1,
+  "given": {
+    "operation": "loadParameters",
+    "target": { "targetGrindSetting": 830, "motorSetting": 1200, "feedSetting": 100 },
+    "reads": [
+      { "characteristic": "SYS_STATE", "value": 0 },
+      { "characteristic": "SERVO_ANGLE", "error": "transport" }
+    ]
+  },
+  "expected": { "writes": [], "ready": false, "code": "not_written", "fallbackFourWrite": false }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "status-error-recovery",
+  "contractVersion": 1,
+  "request": {
+    "method": "GET",
+    "path": "/v1/status"
+  },
+  "given": {
+    "terminalOutcomesOldestFirst": [
+      {
+        "kind": "smartStart",
+        "state": "failed",
+        "errorCode": "start_unconfirmed"
+      },
+      {
+        "kind": "recheck",
+        "state": "succeeded",
+        "errorCode": null
+      }
+    ]
+  },
+  "expected": {
+    "status": 200,
+    "lastError": null,
+    "bleInteractionsForStatus": 0
+  }
+}

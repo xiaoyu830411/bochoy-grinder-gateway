@@ -1,0 +1,21 @@
+{
+  "id": "request-id-conflict",
+  "contractVersion": 1,
+  "request": {
+    "method": "POST",
+    "path": "/v1/operations",
+    "body": {
+      "clientId": "decaid-a",
+      "clientRequestId": "load-1",
+      "kind": "loadParameters",
+      "parameters": { "targetGrindSetting": 831, "motorSetting": 1200, "feedSetting": 100 }
+    },
+    "previousBody": {
+      "clientId": "decaid-a",
+      "clientRequestId": "load-1",
+      "kind": "loadParameters",
+      "parameters": { "targetGrindSetting": 830, "motorSetting": 1200, "feedSetting": 100 }
+    }
+  },
+  "expected": { "status": 409, "code": "request_id_conflict", "newOperation": false }
+}

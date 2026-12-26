@@ -1,0 +1,19 @@
+{
+  "id": "zero-write-within-servo-tolerance",
+  "contractVersion": 1,
+  "given": {
+    "operation": "loadParameters",
+    "target": { "targetGrindSetting": 830, "motorSetting": 1200, "feedSetting": 100 },
+    "reads": [
+      { "characteristic": "SYS_STATE", "value": 0 },
+      { "characteristic": "SERVO_ANGLE", "value": 831 },
+      { "characteristic": "MT_RPM", "value": 1200 },
+      { "characteristic": "XD_RPM", "value": 100 }
+    ]
+  },
+  "expected": {
+    "reads": ["SYS_STATE", "SERVO_ANGLE", "MT_RPM", "XD_RPM"],
+    "writes": [], "ready": true, "observedCurrentGrindSetting": 831,
+    "releaseAfter": "OPERATION_END"
+  }
+}

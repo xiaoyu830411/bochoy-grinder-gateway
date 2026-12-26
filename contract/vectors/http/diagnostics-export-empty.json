@@ -1,0 +1,24 @@
+{
+  "id": "diagnostics-export-empty",
+  "contractVersion": 1,
+  "given": {
+    "enabled": false,
+    "events": []
+  },
+  "request": {
+    "method": "GET",
+    "path": "/v1/diagnostics/export"
+  },
+  "expected": {
+    "httpStatus": 200,
+    "contentType": "application/zip",
+    "bleInteractions": 0,
+    "operationsCreated": 0,
+    "archive": {
+      "entries": ["events.jsonl", "manifest.json", "summary.txt"],
+      "eventCount": 0,
+      "eventsSortedBySequence": true,
+      "secretsExcluded": true
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "completed-stop-retry-is-inert",
+  "contractVersion": 1,
+  "request": {
+    "method": "POST",
+    "path": "/v1/operations",
+    "repeatWithSameIdentity": true,
+    "body": {
+      "clientId": "decaid-a",
+      "clientRequestId": "stop-already-completed",
+      "kind": "stop"
+    }
+  },
+  "given": {
+    "deviceState": "idle",
+    "originalStopCompletedBeforeRetry": true,
+    "thenSubmitKind": "recheck"
+  },
+  "expected": {
+    "statuses": [202, 200],
+    "sameOperation": true,
+    "operationCountBeforeFollowingOperation": 1,
+    "boot4Writes": 0,
+    "automaticReplay": false,
+    "followingOperationAccepted": true
+  }
+}

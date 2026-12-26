@@ -1,0 +1,6 @@
+{
+  "id": "decode-rejects-length",
+  "contractVersion": 1,
+  "given": { "byteArrays": [[], [0], [0, 0, 0]] },
+  "expected": { "allRejected": true, "fallbackValue": null }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "stop-notification-read-fallback",
+  "contractVersion": 1,
+  "given": {
+    "operation": "stop",
+    "freshState": 1,
+    "writeResults": { "BOOT4": "success" },
+    "stopNotifications": [],
+    "notificationGapSeconds": 5,
+    "recoveryReads": [0]
+  },
+  "expected": {
+    "writes": ["BOOT4"],
+    "boot4Retries": 0,
+    "activeRecoveryReads": 1,
+    "state": "succeeded",
+    "releaseAfter": "KNOWN_IDLE"
+  }
+}

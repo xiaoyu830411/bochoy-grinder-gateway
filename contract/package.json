@@ -1,0 +1,7 @@
+{
+  "name": "bochoy-gateway-contract-tests",
+  "private": true,
+  "scripts": {
+    "test": "python3 -m unittest discover -s test -p '*_test.py' -v"
+  }
+}

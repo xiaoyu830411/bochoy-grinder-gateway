@@ -1,0 +1,21 @@
+{
+  "id": "load-accepted",
+  "contractVersion": 1,
+  "request": {
+    "method": "POST",
+    "path": "/v1/operations",
+    "body": {
+      "clientId": "decaid-a",
+      "clientRequestId": "load-1",
+      "kind": "loadParameters",
+      "parameters": { "targetGrindSetting": 830, "motorSetting": 1200, "feedSetting": 100 }
+    }
+  },
+  "expected": {
+    "status": 202,
+    "state": "queued",
+    "mechanicallyComplete": false,
+    "bleInteractionsBeforeResponse": 0,
+    "persistedBeforeResponse": true
+  }
+}

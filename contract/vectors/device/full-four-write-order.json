@@ -1,0 +1,17 @@
+{
+  "id": "full-four-write-order",
+  "contractVersion": 1,
+  "given": {
+    "operation": "loadParameters",
+    "target": { "targetGrindSetting": 830, "motorSetting": 1200, "feedSetting": 100 },
+    "preflight": { "sys": 0, "servo": 700, "motor": 1200, "feed": 100 },
+    "adjustmentNotifications": [1, 0],
+    "finalRead": { "sys": 0, "servo": 830, "motor": 1200, "feed": 100 },
+    "writeResults": "success"
+  },
+  "expected": {
+    "writes": ["TF_ANGLE", "BOOT5", "MT_RPM", "XD_RPM"],
+    "writeValues": [830, 5, 1200, 100], "ready": true,
+    "observedCurrentGrindSetting": 830, "releaseAfter": "OPERATION_END"
+  }
+}

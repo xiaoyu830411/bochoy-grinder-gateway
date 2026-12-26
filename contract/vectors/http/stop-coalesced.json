@@ -1,0 +1,12 @@
+{
+  "id": "stop-coalesced",
+  "contractVersion": 1,
+  "request": {
+    "method": "POST",
+    "path": "/v1/operations",
+    "repeatFromClients": ["decaid-a", "decaid-b"],
+    "body": { "kind": "stop", "clientId": "decaid-a", "clientRequestId": "stop-1" },
+    "freshSysState": 1
+  },
+  "expected": { "statuses": [202, 200], "sameOperation": true, "boot4Writes": 1, "automaticReplay": false }
+}

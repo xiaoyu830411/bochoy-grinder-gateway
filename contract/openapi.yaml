@@ -1,0 +1,294 @@
+openapi: 3.1.0
+info:
+  title: Bochoy Bluetooth Gateway Contract
+  version: 1.1.0
+  description: High-level, authenticated grinder operations. Accepted operations are not mechanical completion. No arbitrary GATT proxy is provided.
+servers:
+  - url: http://127.0.0.1:18080
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: token
+  schemas:
+    Parameters:
+      $ref: schemas/parameters.json
+    Error:
+      $ref: schemas/error.json
+    Operation:
+      $ref: schemas/operation.json
+    Status:
+      $ref: schemas/status.json
+    DiagnosticsStatus:
+      $ref: schemas/diagnostics-status.json
+    DiagnosticsUpdate:
+      $ref: schemas/diagnostics-update.json
+    DiagnosticEvent:
+      $ref: schemas/diagnostic-event.json
+    CreateOperation:
+      type: object
+      required: [clientId, clientRequestId, kind]
+      unevaluatedProperties: false
+      properties:
+        clientId:
+          type: string
+          minLength: 1
+        clientRequestId:
+          type: string
+          minLength: 1
+        kind:
+          type: string
+          enum: [discover, bind, loadParameters, smartStart, stop, recheck]
+      allOf:
+        - properties:
+            parameters:
+              $ref: '#/components/schemas/Parameters'
+          if:
+            properties:
+              kind:
+                const: loadParameters
+          then:
+            required: [parameters]
+        - properties:
+            expectedParameters:
+              $ref: '#/components/schemas/Parameters'
+        - properties:
+            parametersRevision:
+              type: string
+              minLength: 1
+          if:
+            properties:
+              kind:
+                const: smartStart
+          then:
+            required: [parametersRevision]
+        - properties:
+            discoveryOperationId:
+              type: string
+              minLength: 1
+            candidateId:
+              type: string
+              minLength: 1
+          if:
+            properties:
+              kind:
+                const: bind
+          then:
+            required: [discoveryOperationId, candidateId]
+    OperationAccepted:
+      $ref: schemas/operation.json
+    Health:
+      type: object
+      required: [contractVersion, state]
+      additionalProperties: false
+      properties:
+        contractVersion:
+          const: 1
+        state:
+          const: running
+    RotateResponse:
+      type: object
+      required: [token]
+      additionalProperties: false
+      properties:
+        token:
+          type: string
+          minLength: 32
+  responses:
+    InvalidRequest:
+      description: Malformed or semantically invalid request.
+      content:
+        application/json:
+          schema:
+            $ref: schemas/error.json
+    Unauthorized:
+      description: Missing or invalid bearer token.
+      content:
+        application/json:
+          schema:
+            $ref: schemas/error.json
+    Conflict:
+      description: Operation, request identity, binding or parameter revision conflict.
+      content:
+        application/json:
+          schema:
+            $ref: schemas/error.json
+paths:
+  /health:
+    get:
+      security: []
+      summary: Minimal process health; no physical device information.
+      responses:
+        '200':
+          description: HTTP process is running.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /v1/status:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Passive gateway status. Never scans, connects, reads or writes BLE.
+      responses:
+        '200':
+          description: Current stored gateway status.
+          content:
+            application/json:
+              schema:
+                $ref: schemas/status.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/diagnostics:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Passive diagnostic recording state and retention statistics; never accesses BLE.
+      responses:
+        '200':
+          description: Current diagnostic recording state.
+          content:
+            application/json:
+              schema:
+                $ref: schemas/diagnostics-status.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    put:
+      security: [{ bearerAuth: [] }]
+      summary: Immediately enable or disable passive recording without any device or environment action.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: schemas/diagnostics-update.json
+      responses:
+        '200':
+          description: Persisted diagnostic recording state.
+          content:
+            application/json:
+              schema:
+                $ref: schemas/diagnostics-status.json
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/diagnostics/events:
+    delete:
+      security: [{ bearerAuth: [] }]
+      summary: Clear retained events without changing the recording switch or device state.
+      responses:
+        '200':
+          description: Events cleared; recording switch preserved.
+          content:
+            application/json:
+              schema:
+                $ref: schemas/diagnostics-status.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/diagnostics/export:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Export a consistent local diagnostic snapshot without any device action.
+      responses:
+        '200':
+          description: ZIP containing manifest.json, summary.txt and schema-valid events.jsonl; never credentials.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                const: no-store
+            X-Content-Type-Options:
+              schema:
+                type: string
+                const: nosniff
+            Content-Disposition:
+              schema:
+                type: string
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/operations:
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Validate, durably persist and accept one high-level operation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOperation'
+      responses:
+        '202':
+          description: Newly accepted operation; not mechanical completion.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationAccepted'
+        '200':
+          description: Existing idempotent operation or coalesced stop.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationAccepted'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/operations/{id}:
+    get:
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Operation snapshot.
+          content:
+            application/json:
+              schema:
+                $ref: schemas/operation.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: Unknown operation ID.
+          content:
+            application/json:
+              schema:
+                $ref: schemas/error.json
+  /v1/binding:
+    delete:
+      security: [{ bearerAuth: [] }]
+      summary: Clear the local binding while idle; never writes to the grinder.
+      responses:
+        '200':
+          description: Binding cleared.
+          content:
+            application/json:
+              schema:
+                $ref: schemas/status.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/credential/rotate:
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Rotate the shared bearer credential and immediately revoke the old token.
+      responses:
+        '200':
+          description: New credential, returned without logging it.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RotateResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'

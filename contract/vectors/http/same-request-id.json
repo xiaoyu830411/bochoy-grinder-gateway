@@ -1,0 +1,22 @@
+{
+  "id": "same-request-id",
+  "contractVersion": 1,
+  "request": {
+    "method": "POST",
+    "path": "/v1/operations",
+    "repeatWithSameIdentity": true,
+    "body": {
+      "clientId": "decaid-a",
+      "clientRequestId": "start-1",
+      "kind": "smartStart",
+      "parametersRevision": "revision-1"
+    }
+  },
+  "expected": {
+    "statuses": [202, 200],
+    "sameOperation": true,
+    "operationCount": 1,
+    "boot3Writes": 1,
+    "automaticReplay": false
+  }
+}

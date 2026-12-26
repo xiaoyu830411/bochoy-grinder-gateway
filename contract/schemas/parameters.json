@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bochoy.local/contracts/v1/parameters.json",
+  "type": "object",
+  "required": ["targetGrindSetting", "motorSetting", "feedSetting"],
+  "additionalProperties": false,
+  "properties": {
+    "targetGrindSetting": { "type": "integer", "minimum": 0, "maximum": 1500 },
+    "motorSetting": { "type": "integer", "minimum": 0, "maximum": 1500 },
+    "feedSetting": { "type": "integer", "minimum": 0, "maximum": 150 }
+  }
+}

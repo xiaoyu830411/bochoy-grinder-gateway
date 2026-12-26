@@ -1,0 +1,27 @@
+{
+  "id": "same-request-id-after-ready-change",
+  "contractVersion": 1,
+  "request": {
+    "method": "POST",
+    "path": "/v1/operations",
+    "repeatWithSameIdentity": true,
+    "body": {
+      "clientId": "decaid-a",
+      "clientRequestId": "start-ready-change",
+      "kind": "smartStart",
+      "parametersRevision": "revision-1"
+    }
+  },
+  "given": {
+    "readyBeforeFirstRequest": "revision-1",
+    "readyBeforeRetry": "revision-2",
+    "originalOperationTerminalBeforeRetry": true
+  },
+  "expected": {
+    "statuses": [202, 200],
+    "sameOperation": true,
+    "operationCount": 1,
+    "boot3Writes": 1,
+    "automaticReplay": false
+  }
+}

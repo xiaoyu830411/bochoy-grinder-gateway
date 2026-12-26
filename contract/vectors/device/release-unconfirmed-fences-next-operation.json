@@ -1,0 +1,24 @@
+{
+  "id": "release-unconfirmed-fences-next-operation",
+  "contractVersion": 1,
+  "given": {
+    "firstOperation": {
+      "kind": "recheck",
+      "expectedParameters": { "targetGrindSetting": 830, "motorSetting": 1200, "feedSetting": 100 },
+      "freshSnapshot": { "sys": 0, "servo": 830, "motor": 1200, "feed": 100 }
+    },
+    "releaseResult": "failedWithConnectionOutcomeUnknown",
+    "secondOperation": {
+      "kind": "loadParameters",
+      "target": { "targetGrindSetting": 831, "motorSetting": 1200, "feedSetting": 100 }
+    }
+  },
+  "expected": {
+    "firstCode": "release_unconfirmed",
+    "observationAfterReleaseFailure": "unknown",
+    "connectAttemptsAfterReleaseFailure": 0,
+    "writesAfterReleaseFailure": [],
+    "secondCode": "release_unconfirmed",
+    "newGenerationBeforeReleaseResolved": false
+  }
+}

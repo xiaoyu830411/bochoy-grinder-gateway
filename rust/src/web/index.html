@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bochoy Gateway</title>
+  <link rel="stylesheet" href="/ui.css">
+  <script src="/ui.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Bochoy Gateway</h1>
+    <form id="unlock-form">
+      <label for="token">Gateway token</label>
+      <input id="token" name="token" type="password" autocomplete="off" required>
+      <button id="unlock" type="submit">Unlock</button>
+      <button id="logout" type="button">Log out and clear</button>
+    </form>
+    <p id="message" role="status"></p>
+    <section>
+      <h2>Discovery and binding</h2>
+      <button id="scan" type="button">Scan for grinders</button>
+      <button id="unbind" type="button">Unbind</button>
+      <label for="candidates">Discovered candidates</label>
+      <select id="candidates"></select>
+      <button id="bind" type="button">Bind selected candidate</button>
+    </section>
+    <section class="stop-panel">
+      <h2>Grinder Stop</h2>
+      <p>This requests high-priority grinder Stop. It does not stop the gateway service and is not a mechanical emergency stop.</p>
+      <button id="stop" class="stop" type="button">STOP GRINDER</button>
+      <pre id="stop-output"></pre>
+    </section>
+    <section>
+      <h2>Smart Start</h2>
+      <p>Start uses the current passive status Ready revision after confirmation. It never synchronizes parameters automatically.</p>
+      <button id="start" type="button">Smart Start with current Ready</button>
+    </section>
+    <section>
+      <h2>Operation</h2>
+      <pre id="operation-output"></pre>
+    </section>
+    <section>
+      <h2>Read-only connection test</h2>
+      <p>Recheck reads SYS, SERVO, MT, and XD without requesting parameter writes.</p>
+      <button id="recheck" type="button">Run read-only recheck</button>
+    </section>
+    <section>
+      <h2>Complete parameters</h2>
+      <label for="target">Target grind (0–1500)</label>
+      <input id="target" inputmode="numeric" value="830">
+      <label for="motor">Motor (0–1500)</label>
+      <input id="motor" inputmode="numeric" value="1200">
+      <label for="feed">Feed (0–150)</label>
+      <input id="feed" inputmode="numeric" value="100">
+      <button id="load" type="button">Synchronize parameters</button>
+    </section>
+    <section>
+      <h2>Diagnostics</h2>
+      <p>Recording is off by default and observes only operations you explicitly request. Management never scans, connects, or tests the grinder.</p>
+      <pre id="diagnostics-status"></pre>
+      <button id="diagnostics-refresh" type="button">Refresh diagnostics status</button>
+      <button id="diagnostics-enable" type="button">Enable recording for up to 24 hours</button>
+      <button id="diagnostics-disable" type="button">Disable recording</button>
+      <button id="diagnostics-export" type="button">Download diagnostics ZIP</button>
+      <button id="diagnostics-clear" type="button">Clear retained events</button>
+      <p>Exports may contain privacy-sensitive nearby-device names, identifiers, radio observations, and bounded advertisement or GATT data. Share only with a trusted recipient.</p>
+    </section>
+    <section>
+      <h2>Passive gateway status</h2>
+      <button id="refresh" type="button">Refresh status</button>
+      <pre id="status-output"></pre>
+    </section>
+  </main>
+</body>
+</html>

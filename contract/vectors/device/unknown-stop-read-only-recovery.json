@@ -1,0 +1,13 @@
+{
+  "id": "unknown-stop-read-only-recovery",
+  "contractVersion": 1,
+  "given": {
+    "operation": "stop", "initialRead": 1,
+    "writeResults": { "BOOT4": "unknownAfterDeviceApplied" },
+    "recoveryReads": [0]
+  },
+  "expected": {
+    "writes": ["BOOT4"], "boot4Retries": 0, "recoveryReadOnly": true,
+    "state": "succeeded", "knownIdle": true, "releaseAfter": "OPERATION_END"
+  }
+}

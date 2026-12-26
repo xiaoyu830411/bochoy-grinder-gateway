@@ -1,0 +1,5 @@
+[alias]
+check-windows = "check --locked --target x86_64-pc-windows-msvc"
+
+# Windows is a build target only in this repository's local evidence. A successful
+# cross-check is not a Windows runtime or real-Bluetooth validation.

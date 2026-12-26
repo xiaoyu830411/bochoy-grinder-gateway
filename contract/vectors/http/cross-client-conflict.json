@@ -1,0 +1,16 @@
+{
+  "id": "cross-client-conflict",
+  "contractVersion": 1,
+  "request": {
+    "method": "POST",
+    "path": "/v1/operations",
+    "body": {
+      "clientId": "decaid-b",
+      "clientRequestId": "load-b-1",
+      "kind": "loadParameters",
+      "parameters": { "targetGrindSetting": 700, "motorSetting": 1000, "feedSetting": 90 }
+    },
+    "activeClientId": "decaid-a"
+  },
+  "expected": { "status": 409, "code": "operation_conflict", "replacedActiveOperation": false }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "transport-shared-three-check-budget",
+  "contractVersion": 1,
+  "given": {
+    "operation": "loadParameters",
+    "target": { "targetGrindSetting": 830, "motorSetting": 1200, "feedSetting": 100 },
+    "preflight": { "sys": 0, "servo": 700, "motor": 1200, "feed": 100 },
+    "verificationFailures": ["connect", "read", "decode"]
+  },
+  "expected": {
+    "completeFailedChecks": 3, "separateBudgetPerFailureKind": false,
+    "code": "push_unconfirmed", "replayWrites": 0, "ready": false
+  }
+}

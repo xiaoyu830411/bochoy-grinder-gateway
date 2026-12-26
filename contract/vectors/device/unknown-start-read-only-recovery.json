@@ -1,0 +1,14 @@
+{
+  "id": "unknown-start-read-only-recovery",
+  "contractVersion": 1,
+  "given": {
+    "operation": "smartStart", "readyRevision": "revision-1",
+    "freshPrecheck": { "sys": 0, "servo": 830, "motor": 1200, "feed": 100 },
+    "writeResults": { "BOOT3": "unknownAfterDeviceApplied" },
+    "recoveryReads": [1], "notifications": [0]
+  },
+  "expected": {
+    "writes": ["BOOT3"], "boot3Retries": 0, "recoveryReadOnly": true,
+    "observedGrinding": true, "state": "succeeded", "releaseAfter": "KNOWN_IDLE"
+  }
+}

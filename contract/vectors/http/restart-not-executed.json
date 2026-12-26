@@ -1,0 +1,7 @@
+{
+  "id": "restart-not-executed",
+  "contractVersion": 1,
+  "request": { "method": "GET", "path": "/v1/operations/queued-before-restart" },
+  "given": { "restart": true, "writeIntentRegistered": false, "previousState": "queued" },
+  "expected": { "status": 200, "state": "cancelled", "code": "not_executed_requires_retry", "newBleWrites": 0 }
+}

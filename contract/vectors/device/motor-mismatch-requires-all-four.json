@@ -1,0 +1,11 @@
+{
+  "id": "motor-mismatch-requires-all-four",
+  "contractVersion": 1,
+  "given": {
+    "operation": "loadParameters",
+    "target": { "targetGrindSetting": 830, "motorSetting": 1200, "feedSetting": 100 },
+    "preflight": { "sys": 0, "servo": 830, "motor": 1199, "feed": 100 },
+    "finalRead": { "sys": 0, "servo": 830, "motor": 1200, "feed": 100 }
+  },
+  "expected": { "writes": ["TF_ANGLE", "BOOT5", "MT_RPM", "XD_RPM"], "partialWrite": false }
+}

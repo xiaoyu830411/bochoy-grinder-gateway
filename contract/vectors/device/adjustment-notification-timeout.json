@@ -1,0 +1,22 @@
+{
+  "id": "adjustment-notification-timeout",
+  "contractVersion": 1,
+  "given": {
+    "operation": "loadParameters",
+    "target": { "targetGrindSetting": 830, "motorSetting": 1200, "feedSetting": 100 },
+    "preflight": { "sys": 0, "servo": 700, "motor": 1200, "feed": 100 },
+    "adjustmentNotifications": [],
+    "notificationGapSeconds": 5,
+    "finalReads": [
+      { "sys": 0, "servo": 830, "motor": 1200, "feed": 100 }
+    ]
+  },
+  "expected": {
+    "writes": ["TF_ANGLE", "BOOT5", "MT_RPM", "XD_RPM"],
+    "replayWrites": 0,
+    "completeVerificationChecks": 1,
+    "state": "succeeded",
+    "ready": true,
+    "releaseAfter": "KNOWN_IDLE"
+  }
+}
