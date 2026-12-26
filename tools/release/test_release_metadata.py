@@ -33,6 +33,28 @@ class ReleaseMetadataTest(unittest.TestCase):
         self.assertRegex(build_file, r'(?m)^\s*versionName = "1\.0\.0"$')
         self.assertRegex(build_file, r'(?m)^\s*versionCode = 2$')
 
+    def test_android_release_signing_material_is_locally_ignored(self):
+        self.assertIn(".signing/", read("android/.gitignore").splitlines())
+
+    def test_signed_android_apk_asset_and_limits_are_documented(self):
+        asset = "bochoy-grinder-gateway-1.0.0-android.apk"
+        for relative in ("README.md", "README.zh-CN.md"):
+            with self.subTest(readme=relative):
+                self.assertIn(asset, read(relative))
+
+        release_notes = read(f"docs/releases/{RELEASE_NAME}.md")
+        self.assertIn(asset, release_notes)
+        self.assertNotIn("No Android APK is included", release_notes)
+        self.assertNotIn("本次不包含 Android APK", release_notes)
+        self.assertRegex(
+            release_notes,
+            r"Certificate SHA-256: `(?:[0-9A-F]{2}:){31}[0-9A-F]{2}`",
+        )
+
+        verification = read("docs/VERIFICATION.md")
+        self.assertIn(asset, verification)
+        self.assertIn("signed APK was not installed", verification)
+
     def test_reference_project_mit_notice_is_not_reassigned(self):
         notices = (
             "tools/release/license_texts/Bochoy-Grinder-Android-MIT.txt",

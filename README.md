@@ -28,16 +28,17 @@ The public release name and Git tag are `bochoy-grinder-gateway-stable-1.0.0`. V
 
 The stable public interface is the authenticated HTTP contract defined by `contract/openapi.yaml` and its schemas. Internal Rust and Android APIs are not stable library interfaces. The OpenAPI document and wire contract have their own compatibility sequence and do not need to equal the application release version.
 
-The GitHub Release provides source archives and these native Rust packages:
+The GitHub Release provides source archives, a signed Android APK, and these native Rust packages:
 
+- `bochoy-grinder-gateway-1.0.0-android.apk` — Android API 26+, `versionName` `1.0.0`, `versionCode` `2`;
 - `bochoy-gateway-1.0.0-aarch64-apple-darwin.tar.gz` — Apple Silicon macOS;
 - `bochoy-gateway-1.0.0-x86_64-unknown-linux-gnu.tar.gz` — x86-64 Linux with glibc and D-Bus;
 - `bochoy-gateway-1.0.0-x86_64-pc-windows-msvc.zip` — x86-64 Windows using MSVC;
-- `SHA256SUMS` — SHA-256 hashes for the three packages.
+- `SHA256SUMS` — SHA-256 hashes for the Android APK and three native packages.
 
 Linux also needs BlueZ, `libdbus-1.so.3`, a working Bluetooth adapter, and suitable D-Bus/Bluetooth permissions. Windows may require the Microsoft Visual C++ runtime. These are native builds, not universal static binaries. No ARM Windows or ARM Linux package is included.
 
-No Android APK is attached to this release: the project has no formal Android release-signing configuration, and an unsigned or debug-signed APK must not be presented as a signed stable release.
+The Android APK is signed with a newly created long-term release identity; its certificate SHA-256 fingerprint is recorded in the release notes. The private key and password are not included in Git or the release assets. Future updates must use the same signing identity. A differently signed Debug installation must normally be uninstalled before installing this APK, which removes app-local state and requires reconfiguration.
 
 ## Safety boundary
 
@@ -101,7 +102,7 @@ Set `JAVA_HOME` to a JDK 17 installation and `ANDROID_HOME` to the local Android
   :app:testReleaseUnitTest :app:assembleRelease
 ```
 
-The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk` and is a development artifact. The release assembly is unsigned until a separate human-controlled signing process is configured. See `android/README.md` for installation, permissions, foreground-service operation, listener exposure, and the on-device operator workflow.
+The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk` and is a development artifact. Gradle's release assembly remains unsigned by default; the published APK is aligned and signed separately with the maintainer's local release identity. See `android/README.md` for installation, permissions, foreground-service operation, listener exposure, and the on-device operator workflow, and `docs/VERIFICATION.md` for the public certificate fingerprint and signing evidence. Never commit signing material.
 
 ## Build and test everything
 
@@ -155,7 +156,7 @@ Read `CONTEXT.md` for domain terminology and `CLAUDE.md` for the project's non-n
 
 On 2026-12-26, the maintainer manually used the Android app on a physical Android device with a real Bochoy CRYSTAL. Connection, status reading, start, stop, and parameter adjustment passed without an observed exception. This is maintainer-reported manual evidence, not an automated test or a claim that dedicated disconnect/recovery scenarios were exercised.
 
-Rust real-grinder behavior, Windows/Linux real Bluetooth behavior, every Android version/OEM lifecycle, and real-browser layout/accessibility/networking remain outside that manual result. No release artifact should be described as proven safe or validated on hardware that was not actually tested.
+Rust real-grinder behavior, Windows/Linux real Bluetooth behavior, every Android version/OEM lifecycle, and real-browser layout/accessibility/networking remain outside that manual result. The signed APK was not installed or run on a physical device; signature, metadata, and alignment checks do not extend the earlier manual Android trial to this exact package. No release artifact should be described as proven safe or validated on hardware that was not actually tested.
 
 ## Notices and license
 

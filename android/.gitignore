@@ -3,4 +3,5 @@
 build/
 **/build/
 local.properties
+.signing/
 *.apk.sha256

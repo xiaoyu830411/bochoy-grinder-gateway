@@ -56,6 +56,8 @@ app/build/outputs/apk/debug/app-debug.apk
 
 This is a development artifact, not a formally signed or published release. See `../docs/VERIFICATION.md` for current stable-release checks and `../docs/MIGRATION_VERIFICATION.md` for the earlier standalone migration results.
 
+The stable GitHub Release also contains `bochoy-grinder-gateway-1.0.0-android.apk`, signed for Android API 26+ with `versionName` `1.0.0` and `versionCode` `2`. Gradle's ordinary release assembly remains unsigned; the published APK is aligned and signed separately with the maintainer's local release identity. Its public certificate fingerprint and verification limits are recorded in `../docs/VERIFICATION.md`. Future updates must use the same identity. Installing it over a differently signed Debug build normally requires uninstalling that build first, which removes app-local state and requires reconfiguration. Signing material belongs only in the ignored local `android/.signing/` directory and must never be committed or uploaded.
+
 ## Running and operator UI
 
 Install and launch the app, then use **Start foreground service**. Android may request Bluetooth, notification, and—on API 26–30—location permission for discovery. The service remains active when the launcher is not visible. **Stop gateway service** closes HTTP admission and performs the existing safe release/recovery path. It does **not** mean grinder Stop.

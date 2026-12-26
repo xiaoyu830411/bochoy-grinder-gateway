@@ -28,16 +28,17 @@ Bochoy Grinder Gateway 是一个面向 Bochoy CRYSTAL 的独立单磨豆机 Blue
 
 稳定的公开接口是由 `contract/openapi.yaml` 及其 Schema 定义的认证 HTTP 契约；Rust 和 Android 内部 API 不是稳定的库接口。OpenAPI 文档和线上契约有独立的兼容性演进序列，不需要与应用发布版本号相同。
 
-GitHub Release 提供源码包以及以下 Rust 原生包：
+GitHub Release 提供源码包、正式签名的 Android APK 以及以下 Rust 原生包：
 
+- `bochoy-grinder-gateway-1.0.0-android.apk`：Android API 26+，`versionName` 为 `1.0.0`，`versionCode` 为 `2`；
 - `bochoy-gateway-1.0.0-aarch64-apple-darwin.tar.gz`：Apple Silicon macOS；
 - `bochoy-gateway-1.0.0-x86_64-unknown-linux-gnu.tar.gz`：使用 glibc 和 D-Bus 的 x86-64 Linux；
 - `bochoy-gateway-1.0.0-x86_64-pc-windows-msvc.zip`：使用 MSVC 的 x86-64 Windows；
-- `SHA256SUMS`：三个软件包的 SHA-256 校验值。
+- `SHA256SUMS`：Android APK 和三个原生包的 SHA-256 校验值。
 
 Linux 还需要 BlueZ、`libdbus-1.so.3`、可用的 Bluetooth 适配器，以及适当的 D-Bus/Bluetooth 权限。Windows 可能需要 Microsoft Visual C++ 运行库。这些都是原生构建，不是通用静态二进制；本次不提供 ARM Windows 或 ARM Linux 包。
 
-本次不附带 Android APK：项目没有正式的 Android 发布签名配置，不能把未签名或调试签名 APK 当作已签名的稳定版发布。
+Android APK 使用新建的长期发布签名身份签名，证书 SHA-256 指纹记录在发布说明中。私钥和密码不包含在 Git 或发布资产内，后续更新必须沿用同一签名身份。已安装不同签名的 Debug 版本时，通常需要先卸载再安装此 APK；卸载会删除应用本地状态，并需要重新配置。
 
 ## 安全边界
 
@@ -101,7 +102,7 @@ cargo run --locked -- serve
   :app:testReleaseUnitTest :app:assembleRelease
 ```
 
-调试 APK 输出到 `app/build/outputs/apk/debug/app-debug.apk`，仅属于开发产物。配置独立的人工发布签名流程之前，Release 组装结果仍未签名。安装、权限、前台服务、监听暴露和设备端操作流程见 `android/README.md`。
+调试 APK 输出到 `app/build/outputs/apk/debug/app-debug.apk`，仅属于开发产物。Gradle 默认生成的 Release 组装结果仍未签名；发布 APK 由维护者使用本地发布签名身份另行对齐和签名。安装、权限、前台服务、监听暴露和设备端操作流程见 `android/README.md`，公开证书指纹和签名验证记录见 `docs/VERIFICATION.md`。不得提交签名材料。
 
 ## 构建并测试全部组件
 
@@ -155,7 +156,7 @@ node contract/conformance/live_client.js
 
 2026-12-26，维护者在物理 Android 设备上使用 Android 应用连接真实 Bochoy CRYSTAL，手动验证了连接、状态读取、启动、停止和参数调整，均通过，试用过程中未遇到异常。这是维护者报告的手动验证结果，不是自动化测试，也不表示专门执行了断连或异常恢复场景。
 
-上述手动结果不覆盖 Rust 真机行为、Windows/Linux 真实 Bluetooth 行为、所有 Android 版本和厂商生命周期，也不覆盖真实浏览器布局、无障碍和网络行为。任何发布产物都不能被描述为已经在未实际测试的硬件上验证安全或可用。
+上述手动结果不覆盖 Rust 真机行为、Windows/Linux 真实 Bluetooth 行为、所有 Android 版本和厂商生命周期，也不覆盖真实浏览器布局、无障碍和网络行为。已签名 APK 未在物理设备上安装或运行；签名、包信息和对齐检查不会把此前的人工 Android 试用扩展为对这个确切软件包的验证。任何发布产物都不能被描述为已经在未实际测试的硬件上验证安全或可用。
 
 ## 声明与许可证
 

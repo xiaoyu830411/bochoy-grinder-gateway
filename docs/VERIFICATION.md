@@ -102,7 +102,7 @@ Command:
 python3 -m unittest discover -s tools/release -p 'test_*.py' -v
 ```
 
-Final result: **16 tests passed, 0 failed**: ten Android notice-tool tests plus six release-metadata/workflow/documentation tests.
+Final result: **18 tests passed, 0 failed**: ten Android notice-tool tests plus eight release-metadata/workflow/documentation tests, including local signing-material exclusion and signed-APK documentation checks.
 
 ### Rust formatting, Clippy, complete tests, and optimized build
 
@@ -177,6 +177,8 @@ Run [51912717091](https://github.com/xiaoyu830411/bochoy-grinder-gateway/actions
 
 That existing Windows conformance test supplied the target-platform Red result. The minimal correction passes the absolute manifest-derived script path with its `..` component to Node without first using Rust `canonicalize()`, allowing Node to normalize it without the extended-length prefix. The focused test then passed **1/1** on macOS. This local Green result does not establish Windows behavior. The failed run's Linux artifact belongs to a superseded source commit and is not eligible for the final release. Both native jobs must pass on the corrected commit, whose final Actions run is linked from the GitHub Release.
 
+Final run [51913880753](https://github.com/xiaoyu830411/bochoy-grinder-gateway/actions/runs/51913880753) used corrected commit `b5e06c5128f74fe8ededafee000240484766fdc9`. Both native jobs completed every required step successfully: Linux in 2 minutes 50 seconds and Windows in 4 minutes 39 seconds. Only artifacts uploaded by this run were accepted for the Windows and Linux release packages. The run emitted non-fatal GitHub Actions Node.js 20 deprecation annotations for the referenced action versions; no test, build, smoke-check, package, or upload step failed.
+
 ## Maintainer-reported Android hardware acceptance
 
 On 2026-12-26, the maintainer reported using the Android app on a physical Android device with a real Bochoy CRYSTAL. The following manual checks passed:
@@ -189,6 +191,30 @@ On 2026-12-26, the maintainer reported using the Android app on a physical Andro
 
 No exception was observed during the trial. This evidence was supplied by the maintainer rather than independently reproduced by the release automation. It is not an instrumentation result and does not establish dedicated disconnect, unknown-write recovery, or other abnormal scenarios merely because no exception happened to occur.
 
+## Signed Android APK addition
+
+On 2026-12-26, `bochoy-grinder-gateway-1.0.0-android.apk` was added to the existing stable GitHub Release after the initial desktop-only publication. The annotated stable tag remained unchanged at commit `b5e06c5128f74fe8ededafee000240484766fdc9`. Android production sources used for the APK matched that tag; subsequent `main` changes for this addition are limited to signing-material exclusion, release-metadata tests, and documentation.
+
+### Build and signing identity
+
+- With JDK 17 and Android SDK 36, `android/gradlew -p android :app:assembleRelease` ended in `BUILD SUCCESSFUL`. The unsigned APK and aligned intermediate are local build outputs, not release assets.
+- A new long-term PKCS12 signing identity was generated once with JDK 17 `keytool`, RSA 4096, `SHA256withRSA`, and 10,000-day certificate validity. Its alias is `bochoy-gateway-release`.
+- The private key and independently generated high-entropy password are stored only in the ignored local `android/.signing/` directory. The directory has mode `700`; the keystore and password file have mode `600`. Neither secret is committed, uploaded, printed into the verification record, or included in the APK filename or release notes.
+- The maintainer must preserve a durable backup of the complete local signing directory and its password. Losing them prevents future updates under the same Android signing identity. No backup is claimed by this verification record.
+- Public certificate SHA-256: `0A:08:43:54:24:54:40:A6:E9:BC:48:B0:26:03:47:D2:C9:56:ED:93:5D:AF:3F:BC:A3:B7:26:01:A4:51:5B:28`.
+
+An initial signing attempt used the host's default Java 8 and failed before creating an APK because that runtime lacked `HmacPBESHA256` for the JDK 17 PKCS12 file. The same signing identity was then used successfully with `apksigner` running under JDK 17; no replacement key was generated.
+
+### Signed-package verification
+
+- `zipalign -c -P 16 4` passed on the signed APK.
+- JDK 17 `apksigner verify --verbose --print-certs` passed with one signer. APK Signature Scheme v2 and v3 are `true`; the signer digest exactly matches the exported public certificate above. JAR v1 is `false` and is not required because the application supports API 26+ and v2 is supported from API 24.
+- `aapt dump badging` confirmed application ID `com.yanglinkui.bochoy.grinder.gateway`, `versionCode` `2`, `versionName` `1.0.0`, minimum SDK `26`, and target SDK `36`.
+- APK SHA-256: `8a8d4f2e3f7c2f73f81abae57505fa8d350ef9cfb0187874ebd9a21080e4e4eb`.
+- No `.idsig` file or unsigned/debug-signed APK is published as the stable signed package.
+
+The signed APK was not installed or run on a physical device or emulator. No Android device was attached during this addition. These cryptographic, package-metadata, and alignment checks are not a fresh hardware acceptance result and do not extend the maintainer's earlier manual trial to this exact signed package. A device already running a differently signed Debug build must normally uninstall it before installing this APK; doing so removes app-local state and requires reconfiguration.
+
 ## Remaining verification boundaries
 
 - Ordinary automated tests use fake transports, mocked platform objects, and local fixtures; they do not establish real radio, firmware, motor, or mechanical behavior.
@@ -196,7 +222,7 @@ No exception was observed during the trial. This evidence was supplied by the ma
 - Native Windows/Linux compilation and non-BLE smoke checks are not hardware acceptance tests.
 - Real-browser layout, accessibility, and networking remain separate from the fake-DOM browser suite.
 - Not every Android version, OEM lifecycle, or background-service implementation is covered by one manual device trial.
-- No formal Android signing identity is configured, and no APK is included in this release.
+- The signed APK has not undergone physical-device installation, execution, or grinder testing; its signature and package checks do not establish runtime or hardware behavior.
 - Linux packages require the runner-compatible glibc/D-Bus baseline, BlueZ, a working adapter, and appropriate permissions; they are not universal static binaries.
 
 Historical standalone-migration failures, timing flakes, isolated test counts, and fake-service interoperability evidence remain available in `docs/MIGRATION_VERIFICATION.md` with their original scope.
